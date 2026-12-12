@@ -20,10 +20,10 @@ glows while the real flight is under way; add `?santa` to the address to open it
 - **The flight:** Santa leaves the North Pole at **09:00 UTC on 24 December** (1 am Pacific) and
   reaches every stop between **local midnight and 1 am** on Christmas morning, one time zone at a
   time from Kiribati (UTC+14) to American Samoa (UTC-11). He is home by **13:00 UTC on 25 December**
-  (5 am Pacific): 28 hours, 420 stops in 32 time zones, about 409,000 km.
+  (5 am Pacific): 28 hours, 201 stops in 32 time zones, about 347,000 km.
 - **On the globe:** an original illustration of Santa, his sleigh and four reindeer, banking
-  as he turns, with a sparkle trail behind him and light **snowfall** (switch it off under
-  *Links & display*).
+  as he turns, with a sparkle trail behind him and light **snowfall**: the **Snow** button beside Santa (or `n`)
+  switches it on and off.
 - **Click the sleigh** to follow it with the camera and open the tracker card: last and next
   stop, arrival time in your own time zone, distance flown, speed, and a playful gifts counter.
   Dragging the globe hands the camera back to you; *Follow sleigh* picks him up again.
@@ -39,8 +39,8 @@ glows while the real flight is under way; add `?santa` to the address to open it
 Eve since 1955, and Google Santa Tracker. This edition is an independent, just-for-fun tribute
 and is not affiliated with either.
 
-The route is built by `pipeline/santa_route.py` from GeoNames cities (capitals, cities over
-400,000 people thinned to one per 380 km, and some remote and polar favourites). Times are stored
+The route is built by `pipeline/santa_route.py` from GeoNames cities (capitals first, then cities
+over 800,000 people, thinned to one per 650 km, plus some remote and polar favourites). Times are stored
 relative to 24 December, so the same `data/santa.json` works every year. The gifts counter is a
 festive estimate shared out by population.
 

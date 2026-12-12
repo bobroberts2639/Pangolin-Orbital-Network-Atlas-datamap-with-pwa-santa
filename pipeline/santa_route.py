@@ -55,8 +55,8 @@ SPECIAL = {('KI', 'Kiritimati'), ('KI', 'Tarawa'), ('TO', "Nuku`alofa"), ('WS', 
            ('FK', 'Stanley'), ('AU', 'Hobart'), ('NZ', 'Christchurch'), ('NZ', 'Auckland'), ('CL', 'Punta Arenas'),
            ('PF', 'Papeete'), ('FJ', 'Suva'), ('CA', 'Whitehorse'), ('CA', 'Yellowknife'), ('CA', 'Iqaluit'),
            ('RU', 'Murmansk'), ('RU', 'Yakutsk'), ('RU', 'Petropavlovsk-Kamchatsky'), ('CK', 'Avarua'),
-           ('NU', 'Alofi'), ('TV', 'Funafuti'), ('MH', 'Majuro'), ('PW', 'Ngerulmud'), ('NR', 'Yaren')}
-MIN_POP, MIN_KM, CAP = 400_000, 380, 46
+           ('NU', 'Alofi'), ('TV', 'Funafuti'), ('US', 'New York City'), ('AU', 'Sydney'), ('US', 'San Francisco'), ('MH', 'Majuro'), ('PW', 'Ngerulmud'), ('NR', 'Yaren')}
+MIN_POP, MIN_KM, CAP = 800_000, 650, 20
 
 pool = {}
 for c in cities:
@@ -64,16 +64,17 @@ for c in cities:
     if oh is None:
         continue
     key = (c['countrycode'], c['name'])
-    must = key in SPECIAL or key in capitals or key in SPECIAL_EXTRA
-    if not must and c['population'] < MIN_POP:
+    must = key in SPECIAL or key in SPECIAL_EXTRA
+    cap = key in capitals
+    if not must and not cap and c['population'] < MIN_POP:
         continue
-    pool.setdefault(oh, []).append((must, c))
+    pool.setdefault(oh, []).append((must, cap, c))
 
 groups = {}
 for oh, lst in pool.items():
-    lst.sort(key=lambda m: (not m[0], -m[1]['population']))
+    lst.sort(key=lambda m: (not m[0], not m[1], -m[2]['population']))
     kept = []
-    for must, c in lst:
+    for must, cap, c in lst:
         p = (c['latitude'], c['longitude'])
         if any(gc(p, (k['latitude'], k['longitude'])) < (60 if must else MIN_KM) for k in kept):
             continue

@@ -126,6 +126,8 @@ button,input{font-family:inherit}
 .santaBtn{border-color:#7a2230;color:#ffb3bb;display:inline-flex;align-items:center;gap:6px}
 .santaBtn .hat{width:11px;height:11px;background:linear-gradient(135deg,#ff4d5e 0 55%,transparent 55%);border-bottom:3px solid #fff;border-radius:2px 9px 1px 1px;position:relative}
 .santaBtn .hat:after{content:"";position:absolute;right:-3px;top:-2px;width:4px;height:4px;border-radius:50%;background:#fff}
+.snowBtn{border-color:#2b4a6e;color:#bfe0ff}
+.snowBtn.on{border-color:#8cc8ff;color:#fff;background:rgba(120,180,255,.22)}
 .santaBtn.on{border-color:#ff4d5e;color:#fff;background:rgba(200,16,46,.35)}
 .santaBtn.live:not(.on){animation:santaPulse 1.6s ease-in-out infinite}
 @keyframes santaPulse{50%{box-shadow:0 0 0 3px rgba(255,77,94,.35),0 0 18px rgba(255,77,94,.55)}}
@@ -305,6 +307,7 @@ button,input{font-family:inherit}
       <button class="btn" id="lblBtn">Labels: auto</button>
       <button class="btn" id="installBtn" hidden title="Install as an app">Install</button>
       <button class="btn santaBtn" id="santaBtn" hidden aria-pressed="false" title="Santa tracker (s)"><span class="hat" aria-hidden="true"></span>Santa</button>
+      <button class="btn snowBtn on" id="snowBtn" hidden aria-pressed="true" title="Snowfall on/off (n)"><span aria-hidden="true">❄</span> Snow</button>
       <button class="btn" id="reset">Reset</button>
     </div>
     <div id="legend">
@@ -517,7 +520,7 @@ const lgList=[...conOrder.slice(0,10).map(i=>[C[i].name,ccol[i],false]),[ 'SatNO
 lgList.forEach(([n,c,sq])=>{const d=document.createElement('div');d.className='li';d.innerHTML='<span class="d'+(sq?' sq':'')+'" style="background:'+c+';color:'+c+'"></span>';d.appendChild(document.createTextNode(n));lg.appendChild(d)});
 document.getElementById('lgToggle').onclick=e=>{const L=document.getElementById('legend');L.classList.toggle('min');e.target.textContent=L.classList.contains('min')?'show':'hide';e.target.setAttribute('aria-expanded',!L.classList.contains('min'))};
 document.getElementById('lgNote').innerHTML='Altitude above 2,000 km is compressed unless true scale is on. Drag to orbit; scroll, pinch or use +/− to zoom; click anything to inspect.<br>'+
-  'Click a satellite to open its CelesTrak record; Shift-click to inspect only.<br><b>1</b> globe · <b>2</b> similarity · <b>3</b> both · <b>/</b> search · <b>k</b> pause · <b>l</b> links · <b>h</b> heatmap · <b>t</b> trails · <b>space</b> build-out · <b>s</b> Santa';
+  'Click a satellite to open its CelesTrak record; Shift-click to inspect only.<br><b>1</b> globe · <b>2</b> similarity · <b>3</b> both · <b>/</b> search · <b>k</b> pause · <b>l</b> links · <b>h</b> heatmap · <b>t</b> trails · <b>space</b> build-out · <b>s</b> Santa · <b>n</b> snow';
 
 /* =====================================================================
    GLOBE (three.js)
@@ -1041,6 +1044,7 @@ window.addEventListener('keydown',e=>{
   else if(e.key==='h'){document.getElementById('optHeat').click()}
   else if(e.key==='t'){document.getElementById('optTrails').click()}
   else if(e.key==='s'&&!sBtn.hidden){santaToggle()}
+  else if(e.key==='n'&&SANTA.on){setSnow(!SANTA.snow)}
   else if(e.key==='Escape')select(null)});
 function resizeAll(){resizeGlobe();resizeEmb();drawHist()}
 window.addEventListener('resize',resizeAll);
@@ -1204,14 +1208,16 @@ function santaCardPaint(){if(!SANTA.card||insp.hidden)return;const s=SANTA.st&&M
   document.getElementById('sFollow').textContent=SANTA.follow?'Following ✓':'Follow sleigh'}
 function santaPreview(){const S=SANTA.R.stops,A=santaAnchor(simT);simT=A+S[0].t-90;linksDirty=true;lastHeat=0;
   document.querySelector('#rate button[data-r="600"]').click();SANTA.follow=true;SANTA.lastTh=null;cam.tr=Math.min(cam.tr,2.6);if(viewMode==='emb')setView('both');santaCardPaint()}
-function santaToggle(){if(!SANTA.ready)return;SANTA.on=!SANTA.on;sBtn.classList.toggle('on',SANTA.on);sBtn.setAttribute('aria-pressed',SANTA.on);
+function santaToggle(){if(!SANTA.ready)return;SANTA.on=!SANTA.on;sBtn.classList.toggle('on',SANTA.on);sBtn.setAttribute('aria-pressed',SANTA.on);snowBtn.hidden=!SANTA.on;
   if(SANTA.on){SANTA.st=santaAt(simT);santaBeamPick(SANTA.st);santaOpen(true);snowStart()}
   else{sSprite.visible=sTrail.visible=sBeams.visible=false;if(SANTA.card){santaCardOff();insp.hidden=true}snowStop();SANTA.embXY=null}
   santaChipPaint();drawEmb()}
 sBtn.onclick=santaToggle;
 sChip.onclick=()=>santaOpen(true);
-document.getElementById('optSnow').onchange=e=>{SANTA.snow=e.target.checked;if(SANTA.on&&SANTA.snow)snowStart();else snowStop()};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){SANTA.snow=false;document.getElementById('optSnow').checked=false}
+const snowBtn=document.getElementById('snowBtn'),optSnow=document.getElementById('optSnow');
+function setSnow(v){SANTA.snow=v;optSnow.checked=v;snowBtn.classList.toggle('on',v);snowBtn.setAttribute('aria-pressed',v);if(SANTA.on&&v)snowStart();else snowStop()}
+optSnow.onchange=e=>setSnow(e.target.checked);snowBtn.onclick=()=>setSnow(!SANTA.snow);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){SANTA.snow=false;optSnow.checked=false;snowBtn.classList.remove('on');snowBtn.setAttribute('aria-pressed','false')}
 setInterval(()=>{if(!SANTA.ready)return;santaChipPaint();if(!SANTA.on)return;if(!globeOn){SANTA.st=santaAt(simT)}santaCardPaint();
   if(viewMode!=='globe')drawEmb()},500);
 
