@@ -15,7 +15,8 @@ sites, the similarity map, coverage heatmap and build-out timeline. This edition
 ## Santa tracker
 
 Press **Santa** in the top bar (or `s`). The button shows from 1 December to 6 January and
-glows while the real flight is under way; add `?santa` to the address to open it any time.
+glows while the real flight is under way. During the flight the tracker opens by itself on
+the first visit of a browser session; add `?santa` to the address to open it any time.
 
 - **The flight:** Santa leaves the North Pole at **09:00 UTC on 24 December** (1 am Pacific) and
   reaches every stop between **local midnight and 1 am** on Christmas morning, one time zone at a
@@ -26,7 +27,8 @@ glows while the real flight is under way; add `?santa` to the address to open it
   switches it on and off.
 - **Click the sleigh** to follow it with the camera and open the tracker card: last and next
   stop, arrival time in your own time zone, distance flown, speed, and a playful gifts counter.
-  Dragging the globe hands the camera back to you; *Follow sleigh* picks him up again.
+  Dragging the globe hands the camera back to you; *Follow sleigh* picks him up again. While you follow
+  him the satellites dim to 40% so the sleigh stands out.
 - **Relaying via:** candy-cane beams link the sleigh to the networking satellites above him
   and to the nearest ground station, both listed in the card. Santa is online too.
 - **Links out:** the Wikipedia page for the town he is visiting, and the **official NORAD Tracks
@@ -96,6 +98,7 @@ network-first, so each day's refresh shows up and the last copy is used when off
 | `pipeline/` | Rebuild scripts plus every input they need |
 | `notebooks/orbital_network_atlas.ipynb` | Narrated write-up of how the atlas was built, with figures |
 | `qr/` | QR code to this edition (PNG + SVG) |
+| `docs/og-image.png` | Link-preview card shown when the address is shared |
 | `DATA.md` | Provenance, method, validation numbers and known gaps. **Read before publishing.** |
 | `.github/workflows/refresh.yml` | Daily orbit refresh (GitHub Action) |
 

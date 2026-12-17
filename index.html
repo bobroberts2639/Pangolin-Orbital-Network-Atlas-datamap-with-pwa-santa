@@ -12,6 +12,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Santa Atlas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital Network Atlas">
+<meta property="og:title" content="Orbital Network Atlas: Santa Edition">
+<meta property="og:description" content="Follow Santa's sleigh around the world on Christmas Eve, live on a 3D globe of 14,000 networking satellites and 5,000 ground stations.">
+<meta property="og:url" content="https://bobroberts2639.github.io/Pangolin-Orbital-Network-Atlas-datamap-with-pwa-santa/">
+<meta property="og:image" content="https://bobroberts2639.github.io/Pangolin-Orbital-Network-Atlas-datamap-with-pwa-santa/docs/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santa's sleigh and eight reindeer flying over a glowing globe of satellites">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Live 3D atlas of satellite-to-ground-station connectivity: networking constellations propagated from current orbital elements, gateways, teleports and the SatNOGS open network, with a similarity map and build-out timeline.">
 <meta name="theme-color" content="#03060c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -579,10 +588,10 @@ function hexRGB(h){const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&
 const ptVS=`attribute vec3 col;attribute float sz;attribute float vis;attribute float shape;varying vec3 vc;varying float va;varying float vsh;uniform float dpr;uniform float zoom;
  void main(){vc=col;va=vis;vsh=shape;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;
   gl_PointSize=vis>0.?sz*dpr*zoom:0.;}`;
-const ptFS=`varying vec3 vc;varying float va;varying float vsh;
+const ptFS=`varying vec3 vc;varying float va;varying float vsh;uniform float fade;
  void main(){if(va<=0.)discard;vec2 p=gl_PointCoord-.5;float d=length(p);
-  if(vsh>.5){float dm=abs(p.x)+abs(p.y);float core=smoothstep(.26,.18,dm);float ring=smoothstep(.06,0.,abs(dm-.4))*.9;float a=max(core,ring);if(a<.02)discard;gl_FragColor=vec4(vc*(1.+core*.4),a*va);return;}
-  float core=smoothstep(.22,.06,d);float glow=smoothstep(.5,.0,d)*.55;float a=core+glow;if(a<.02)discard;gl_FragColor=vec4(mix(vc,vec3(1.),core*.45),a*va);}`;
+  if(vsh>.5){float dm=abs(p.x)+abs(p.y);float core=smoothstep(.26,.18,dm);float ring=smoothstep(.06,0.,abs(dm-.4))*.9;float a=max(core,ring);if(a<.02)discard;gl_FragColor=vec4(vc*(1.+core*.4),a*va*fade);return;}
+  float core=smoothstep(.22,.06,d);float glow=smoothstep(.5,.0,d)*.55;float a=core+glow;if(a<.02)discard;gl_FragColor=vec4(mix(vc,vec3(1.),core*.45),a*va*fade);}`;
 function mkPoints(n,pos,parent,depthTest){
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));
@@ -590,7 +599,7 @@ function mkPoints(n,pos,parent,depthTest){
   g.setAttribute('sz',new T.BufferAttribute(new Float32Array(n),1));
   g.setAttribute('vis',new T.BufferAttribute(new Float32Array(n),1).setUsage(T.DynamicDrawUsage));
   g.setAttribute('shape',new T.BufferAttribute(new Float32Array(n),1));
-  const m=new T.ShaderMaterial({vertexShader:ptVS,fragmentShader:ptFS,transparent:true,depthWrite:false,depthTest,blending:T.AdditiveBlending,uniforms:{dpr:{value:DPR},zoom:{value:1}}});
+  const m=new T.ShaderMaterial({vertexShader:ptVS,fragmentShader:ptFS,transparent:true,depthWrite:false,depthTest,blending:T.AdditiveBlending,uniforms:{dpr:{value:DPR},zoom:{value:1},fade:{value:1}}});
   const p=new T.Points(g,m);p.frustumCulled=false;parent.add(p);return p;
 }
 const satPts=mkPoints(NS,SPOS,scene,true);
@@ -1077,7 +1086,10 @@ fetch('data/santa.json').then(r=>r.ok?r.json():null).then(R=>{if(!R)return;SANTA
   for(const s of S){const la=s.la*D2R,lo=s.lo*D2R;SANTA.V.push([Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo)])}
   let cum=0;for(let k=0;k<S.length;k++){SANTA.CUM.push(cum);if(k<S.length-1){const a=SANTA.V[k],b=SANTA.V[k+1];
     const L=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])))*6371;SANTA.LEG.push(L);cum+=L}}
-  SANTA.ready=true;santaChipPaint();if(forceSanta)setTimeout(()=>{if(!SANTA.on)santaToggle()},400)}).catch(()=>{});
+  SANTA.ready=true;santaChipPaint();
+  const nowS=Date.now()/1000,stR=nowS-santaAnchor(nowS),liveNow=stR>S[0].t-1800&&stR<S[S.length-1].t;
+  let seen=false;try{seen=sessionStorage.getItem('santaAuto')==='1';sessionStorage.setItem('santaAuto','1')}catch(_){}
+  if(forceSanta||(liveNow&&!seen&&!sBtn.hidden))setTimeout(()=>{if(!SANTA.on)santaToggle()},forceSanta?400:1200)}).catch(()=>{});
 
 /* geometry: sleigh sprite, sparkle trail, candy-cane beams */
 const sMat=new T.SpriteMaterial({transparent:true,depthTest:true,depthWrite:false,sizeAttenuation:false});
@@ -1139,6 +1151,7 @@ function santaFrame(now){
   if(SANTA.follow){if(SANTA.lastTh!=null&&(Math.abs(cam.th-SANTA.lastTh)>1e-9||Math.abs(cam.ph-SANTA.lastPh)>1e-9)){SANTA.follow=false;santaCardPaint()}
     else{const L=p.length(),tph=Math.asin(p.y/L),tth=Math.atan2(p.x,p.z);let d=tth-cam.th;d=Math.atan2(Math.sin(d),Math.cos(d));
       cam.th+=d*.08;cam.ph+=(tph-cam.ph)*.08;camApply();SANTA.lastTh=cam.th;SANTA.lastPh=cam.ph}}
+  {const u=satPts.material.uniforms.fade,tgt=(SANTA.follow||SANTA.card)?.4:1;u.value+=(tgt-u.value)*.08}
   if(frame%20===0)santaScreen();
 }
 function santaBeamPick(s){SANTA.beamSats=[];SANTA.beamGs=-1;if(!(s.ph>=1&&s.ph<=3))return;
@@ -1210,7 +1223,7 @@ function santaPreview(){const S=SANTA.R.stops,A=santaAnchor(simT);simT=A+S[0].t-
   document.querySelector('#rate button[data-r="600"]').click();SANTA.follow=true;SANTA.lastTh=null;cam.tr=Math.min(cam.tr,2.6);if(viewMode==='emb')setView('both');santaCardPaint()}
 function santaToggle(){if(!SANTA.ready)return;SANTA.on=!SANTA.on;sBtn.classList.toggle('on',SANTA.on);sBtn.setAttribute('aria-pressed',SANTA.on);snowBtn.hidden=!SANTA.on;
   if(SANTA.on){SANTA.st=santaAt(simT);santaBeamPick(SANTA.st);santaOpen(true);snowStart()}
-  else{sSprite.visible=sTrail.visible=sBeams.visible=false;if(SANTA.card){santaCardOff();insp.hidden=true}snowStop();SANTA.embXY=null}
+  else{sSprite.visible=sTrail.visible=sBeams.visible=false;satPts.material.uniforms.fade.value=1;if(SANTA.card){santaCardOff();insp.hidden=true}snowStop();SANTA.embXY=null}
   santaChipPaint();drawEmb()}
 sBtn.onclick=santaToggle;
 sChip.onclick=()=>santaOpen(true);
