@@ -1,4 +1,4 @@
-# Orbital Network Atlas — data provenance, method and gaps
+# Orbital Network Atlas: Santa Edition — data provenance, method and gaps
 
 Built 2026-09-27. Companion to the Subsea Cable Atlas: same panel, filters, similarity map and
 build-out timeline, with a live 3D globe as the primary view.
@@ -25,6 +25,7 @@ Run locally: `python -m http.server 8000` in this folder, then open http://local
 | 29 FCC-filed sites (exact coordinates, antennas, bands) | FCC ICFS Form 312 Schedule B, read via the ICFS portal | US government public record | filings 2026-01-05 to 2026-09-01, read 2026-09-27 |
 | Geocoding | GeoNames cities1000 (bundled in the `reverse_geocoder` PyPI package) | CC-BY 4.0 | — |
 | Country borders | `johan/world.geo.json` | public domain | — |
+| Santa route: 277 stops (Santa Edition) | GeoNames cities5000 via the `geonamescache` PyPI package, plus a hand list of small polar and island places | CC-BY 4.0 | built 2026-12-17 |
 
 **Constellations included:** Starlink (11,037), OneWeb (651), SatNOGS-tracked smallsats (606),
 other GEO (421), Kuiper (391), Qianfan (238), Guowang (199), Iridium NEXT (80), Intelsat (55),
@@ -179,6 +180,33 @@ and label positions are each cluster's medoid in the displayed layout.
 
 It reads the way you would expect: Starlink dominates by count and splits by shell and launch
 year; the ground segment splits by region and site type.
+
+## Santa Edition (added 2026-12-12, revised 2026-12-17)
+
+A seasonal Christmas Eve tracker, built by `pipeline/santa_route.py` into `data/santa.json` and drawn by
+the `SANTA TRACKER` block in `index.html`. It is a just-for-fun tribute to NORAD Tracks Santa and
+Google Santa Tracker, and is not affiliated with either.
+
+- **Timing rule:** every stop is reached between local midnight and 1 am on 25 December. Stops are
+  grouped by UTC offset on that night (via `zoneinfo`, so December DST is respected: New Zealand is
+  +13, for example) and flown from UTC+14 to UTC−11. A zone's window ends where the next zone's
+  begins, so the half-hour and 45-minute zones get 15–30 minutes and the sleigh never goes back in
+  time. North Pole departure is 09:00 UTC on 24 December; he is home at 13:00 UTC on the 25th (28 h).
+- **Stop selection:** every capital first, then cities over 570,000 people, thinned so no two are
+  within 490 km and at most 27 per zone; a hand list (polar and island stops plus New York, Chicago,
+  Toronto, Sydney and San Francisco) is always kept. Result: 277 stops in 32 zones, about 376,000 km,
+  5.7 minutes apart on average.
+- **Ordering:** greedy nearest neighbour inside each zone, improved with 2-opt, starting from the last
+  stop of the previous zone; legs are timed at constant speed within the zone.
+- **Gifts counter:** a festive 2.2 billion shared out by the population of each zone (GeoNames cities
+  over 5,000), then by stop. It is not an estimate of anything.
+- **In the app:** position follows the sim clock (60×, 600× and *Preview flight* work on it). Relay
+  beams link the sleigh to up to four non-military satellites more than 20° above its horizon and to
+  the nearest online ground site. While the sleigh is followed, satellites dim to 40%.
+- **Checks:** arrival times are monotonic along the route (asserted at build time) and every local
+  arrival falls between 0 and 60 minutes after midnight (notebook section 12). Rendering, the follow
+  camera, the Snow and Preview buttons, the Christmas Eve auto-open and the iPhone safe-area layout were
+  checked in headless Chromium (desktop and iPhone 13 emulation).
 
 ## Known gaps
 

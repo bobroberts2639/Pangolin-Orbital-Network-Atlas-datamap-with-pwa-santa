@@ -70,7 +70,7 @@ festive estimate shared out by population.
 Touch: one finger rotates or pans, two fingers pinch to zoom; the `+`/`−` buttons also zoom.
 
 Keys: `s` Santa · `1` globe · `2` similarity · `3` both · `/` search · `k` pause clock · `l` links ·
-`h` heatmap · `t` trails · `space` build-out · `+`/`-` zoom · `r` reset.
+`h` heatmap · `t` trails · `n` snow · `space` build-out · `+`/`-` zoom · `r` reset.
 
 ## Install as an app
 
@@ -96,7 +96,7 @@ network-first, so each day's refresh shows up and the last copy is used when off
 | `data/fcc/` | The FCC filing list, tagged, plus the raw temporary-authority pull |
 | `assets/` | Earth textures and `three.min.js` (served locally so the app works offline) |
 | `pipeline/` | Rebuild scripts plus every input they need |
-| `notebooks/orbital_network_atlas.ipynb` | Narrated write-up of how the atlas was built, with figures |
+| `notebooks/orbital_network_atlas.ipynb` | Narrated write-up of how the atlas was built, with figures (section 12: Santa's route) |
 | `qr/` | QR code to this edition (PNG + SVG) |
 | `docs/og-image.png` | Link-preview card shown when the address is shared |
 | `DATA.md` | Provenance, method, validation numbers and known gaps. **Read before publishing.** |
