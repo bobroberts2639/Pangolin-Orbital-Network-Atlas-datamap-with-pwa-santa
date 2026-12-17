@@ -1063,13 +1063,13 @@ const sBtn=document.getElementById('santaBtn'),sChip=document.getElementById('sa
 const qs=new URLSearchParams(location.search),forceSanta=qs.has('santa')||location.hash==='#santa';
 (function(){const d=new Date(),m=d.getMonth(),day=d.getDate();
   sBtn.hidden=!(forceSanta||m===11||(m===0&&day<=6))})();
-const mkSprite=img=>{const pad=26,W=1040,H=340,cv=document.createElement('canvas'),c2=document.createElement('canvas');
+const mkSprite=img=>{const pad=26,W=1040,H=Math.round(1040*(img.naturalHeight||img.height)/(img.naturalWidth||img.width)),cv=document.createElement('canvas'),c2=document.createElement('canvas');
   cv.width=c2.width=W+pad*2;cv.height=c2.height=H+pad*2;const g=cv.getContext('2d');
   g.shadowColor='rgba(255,224,150,.95)';g.shadowBlur=22;g.drawImage(img,pad,pad,W,H);g.shadowBlur=8;g.shadowColor='rgba(255,255,255,.7)';g.drawImage(img,pad,pad,W,H);
   g.shadowBlur=0;g.drawImage(img,pad,pad,W,H);
   const h=c2.getContext('2d');h.translate(c2.width,0);h.scale(-1,1);h.drawImage(cv,0,0);return [cv,c2]};
 SANTA.img=new Image();SANTA.img.decoding='async';
-SANTA.imgReady=new Promise(res=>{SANTA.img.onload=()=>{const [r,l]=mkSprite(SANTA.img);SANTA.cvR=r;SANTA.cvL=l;
+SANTA.imgReady=new Promise(res=>{SANTA.img.onload=()=>{const [r,l]=mkSprite(SANTA.img);SANTA.cvR=r;SANTA.cvL=l;SANTA.asp=r.height/r.width;
   SANTA.texR=new T.CanvasTexture(r);SANTA.texL=new T.CanvasTexture(l);[SANTA.texR,SANTA.texL].forEach(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=4});res()};
   SANTA.img.onerror=()=>res()});
 SANTA.img.src='assets/santa-sleigh.svg';
@@ -1121,7 +1121,7 @@ function santaFrame(now){
   const tex=SANTA.facing>0?SANTA.texR:SANTA.texL;if(tex&&sMat.map!==tex){sMat.map=tex;sMat.needsUpdate=true}
   sMat.rotation+=(ang-sMat.rotation)*.15;
   const r=cvG.getBoundingClientRect(),H=Math.max(200,r.height),pxW=Math.max(150,Math.min(260,Math.min(r.width,r.height)*.27));
-  const t2=Math.tan(camera.fov*D2R/2);sSprite.scale.set(pxW/(H/2)*t2,pxW/(H/2)*t2*(392/1092),1);SANTA.pxW=pxW;SANTA.pxH=pxW*392/1092;
+  const t2=Math.tan(camera.fov*D2R/2);sSprite.scale.set(pxW/(H/2)*t2,pxW/(H/2)*t2*(SANTA.asp),1);SANTA.pxW=pxW;SANTA.pxH=pxW*SANTA.asp;
   // sparkle trail: the last 25 minutes of route, laid on today's ground
   sTrail.visible=flying;if(flying){for(let k=0;k<STN;k++){const a=santaAt(simT-1500*(k+1)/STN);const w=fixedToWorld(a.v,SANTA_ALT-.006);
       const j=k*3,jit=.006*Math.sin(k*12.9898)*(k/STN);stPos[j]=w.x+jit;stPos[j+1]=w.y+jit*.7;stPos[j+2]=w.z-jit*.5}
@@ -1158,10 +1158,10 @@ function santaDrawEmb(){if(!SANTA.on||!SANTA.ready||!SANTA.cvR)return;const s=SA
   if(g<0){let best=-2;for(let i=0;i<NG;i++){if(!vg[i])continue;const d=GUX[i*3]*s.v[0]+GUX[i*3+1]*s.v[1]+GUX[i*3+2]*s.v[2];if(d>best){best=d;g=i}}}
   if(g<0)return;const tx=ex(EX[NS+g]),ty=ey(EY[NS+g])-26;
   if(!SANTA.embXY||Math.hypot(SANTA.embXY[0]-tx,SANTA.embXY[1]-ty)>EM.W)SANTA.embXY=[tx,ty];else SANTA.embXY=[SANTA.embXY[0]+(tx-SANTA.embXY[0])*.35,SANTA.embXY[1]+(ty-SANTA.embXY[1])*.35];
-  const [x,y]=SANTA.embXY,w=Math.max(110,Math.min(170,EM.W*.16)),h=w*392/1092;ctx.drawImage(SANTA.cvR,x-w/2,y-h/2,w,h);
+  const [x,y]=SANTA.embXY,w=Math.max(110,Math.min(170,EM.W*.16)),h=w*SANTA.asp;ctx.drawImage(SANTA.cvR,x-w/2,y-h/2,w,h);
   ctx.font="600 10px 'Chakra Petch','Segoe UI',sans-serif";ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(3,6,12,.9)';const lt='SANTA · near '+GS.name[g];ctx.strokeText(lt,x,y-h/2-6);ctx.fillStyle='#ffd27a';ctx.fillText(lt,x,y-h/2-6)}
 function santaHitEmb(e){if(!SANTA.on||!SANTA.embXY)return false;const r=cvE.getBoundingClientRect(),w=Math.max(110,Math.min(170,EM.W*.16));
-  return Math.abs(e.clientX-r.left-SANTA.embXY[0])<w/2&&Math.abs(e.clientY-r.top-SANTA.embXY[1])<w*.2}
+  return Math.abs(e.clientX-r.left-SANTA.embXY[0])<w/2&&Math.abs(e.clientY-r.top-SANTA.embXY[1])<w*SANTA.asp*.55}
 
 /* card + chip */
 const fmtDur=s=>{s=Math.max(0,Math.round(s));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;

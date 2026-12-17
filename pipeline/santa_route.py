@@ -55,8 +55,8 @@ SPECIAL = {('KI', 'Kiritimati'), ('KI', 'Tarawa'), ('TO', "Nuku`alofa"), ('WS', 
            ('FK', 'Stanley'), ('AU', 'Hobart'), ('NZ', 'Christchurch'), ('NZ', 'Auckland'), ('CL', 'Punta Arenas'),
            ('PF', 'Papeete'), ('FJ', 'Suva'), ('CA', 'Whitehorse'), ('CA', 'Yellowknife'), ('CA', 'Iqaluit'),
            ('RU', 'Murmansk'), ('RU', 'Yakutsk'), ('RU', 'Petropavlovsk-Kamchatsky'), ('CK', 'Avarua'),
-           ('NU', 'Alofi'), ('TV', 'Funafuti'), ('US', 'New York City'), ('AU', 'Sydney'), ('US', 'San Francisco'), ('MH', 'Majuro'), ('PW', 'Ngerulmud'), ('NR', 'Yaren')}
-MIN_POP, MIN_KM, CAP = 800_000, 650, 20
+           ('NU', 'Alofi'), ('TV', 'Funafuti'), ('US', 'New York City'), ('AU', 'Sydney'), ('US', 'San Francisco'), ('US', 'Chicago'), ('CA', 'Toronto'), ('MH', 'Majuro'), ('PW', 'Ngerulmud'), ('NR', 'Yaren')}
+MIN_POP, MIN_KM, CAP = 570_000, 490, 27
 
 pool = {}
 for c in cities:

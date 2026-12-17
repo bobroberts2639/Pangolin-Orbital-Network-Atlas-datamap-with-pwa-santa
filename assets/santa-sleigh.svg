@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 520 170" width="1040" height="340">
-  <!-- Santa in his sleigh with a team of four reindeer, flying right. Original artwork for the Orbital Network Atlas. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 536 186" width="1072" height="372">
+  <!-- Santa in his sleigh with eight reindeer in four pairs, flying right. Original artwork for the Orbital Network Atlas. -->
   <defs>
     <g id="deer">
       <!-- tail -->
@@ -27,6 +27,32 @@
       <path d="M40 18 C44 26 44 32 40 38" fill="none" stroke="#c8102e" stroke-width="3.6"/>
       <circle cx="44" cy="30" r="2.6" fill="#f2c14e" stroke="#a87b1c" stroke-width=".8"/>
     </g>
+    <g id="deerFar">
+      <!-- tail -->
+      <path d="M6 24 C0 20 0 28 6 28 Z" fill="#bdb2a0"/>
+      <!-- rear legs, stretched back -->
+      <path d="M16 34 L4 44 L0 42" fill="none" stroke="#3a2414" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 35 L12 47 L8 46" fill="none" stroke="#47291a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- front legs, tucked forward -->
+      <path d="M44 34 L56 38 L60 46" fill="none" stroke="#3a2414" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M48 33 L62 33 L68 40" fill="none" stroke="#47291a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- body -->
+      <ellipse cx="30" cy="28" rx="25" ry="11" fill="#5e3c22"/>
+      <path d="M12 32 C22 38 40 38 50 32 C44 36 22 37 12 32 Z" fill="#8e6d4b"/>
+      <!-- neck and head -->
+      <path d="M44 22 C48 14 54 8 60 6 L66 10 C60 14 56 22 54 30 Z" fill="#5e3c22"/>
+      <path d="M50 26 C53 19 57 14 62 11 L64 13 C59 17 56 23 55 29 Z" fill="#8e6d4b"/>
+      <ellipse cx="64" cy="8" rx="9" ry="5.6" transform="rotate(12 64 8)" fill="#5e3c22"/>
+      <ellipse cx="72" cy="11" rx="3.4" ry="2.8" fill="#3b2414"/>
+      <circle cx="64" cy="6" r="1.4" fill="#0d0703"/>
+      <path d="M58 3 L54 -1 L58 1 Z" fill="#47291a"/>
+      <!-- antlers -->
+      <path d="M60 2 C58 -6 54 -10 48 -14 M55 -6 L49 -7 M57 -9 L56 -15 M64 2 C66 -6 70 -10 76 -13 M68 -5 L74 -4 M69 -8 L70 -14"
+            fill="none" stroke="#b39469" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- harness with bell -->
+      <path d="M40 18 C44 26 44 32 40 38" fill="none" stroke="#8e0c22" stroke-width="3.6"/>
+      <circle cx="44" cy="30" r="2.6" fill="#b88d2e" stroke="#a87b1c" stroke-width=".8"/>
+    </g>
     <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3243f"/><stop offset="1" stop-color="#9c0b22"/></linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7d677"/><stop offset="1" stop-color="#d79a2a"/></linearGradient>
   </defs>
@@ -35,6 +61,11 @@
   <path d="M168 142 C200 140 210 130 232 128 C262 124 276 112 304 110 C334 106 348 94 376 92 C404 88 420 76 448 74"
         fill="none" stroke="#f2c14e" stroke-width="1.8" stroke-linecap="round"/>
 
+  <path d="M168 134 C200 128 218 116 244 112 C274 108 288 96 316 94 C346 90 360 78 388 76 C416 72 432 60 460 58" fill="none" stroke="#b88d2e" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  <use href="#deerFar" transform="translate(210 86)"/>
+  <use href="#deerFar" transform="translate(282 68)"/>
+  <use href="#deerFar" transform="translate(354 50)"/>
+  <use href="#deerFar" transform="translate(426 32)"/>
   <use href="#deer" transform="translate(196 100)"/>
   <use href="#deer" transform="translate(268 82)"/>
   <use href="#deer" transform="translate(340 64)"/>
