@@ -36,6 +36,8 @@ the first visit of a browser session; add `?santa` to the address to open it any
 - **Before the 24th:** the sleigh waits at the North Pole with a countdown. *Preview flight*
   runs the whole night on the sim clock at 600× (under 3 minutes); press **NOW** to come back.
 - **Similarity map:** the sleigh rides beside whichever ground network is nearest to him.
+- **Search:** typing *Santa* (or sleigh, reindeer, Christmas…) offers the tracker, and typing a
+  town on his route shows when he arrives there in your time. Enter or a tap opens the tracker.
 
 **Hats off to the originals:** NORAD Tracks Santa, which has answered the call every Christmas
 Eve since 1955, and Google Santa Tracker. This edition is an independent, just-for-fun tribute

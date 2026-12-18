@@ -88,6 +88,11 @@ button,input{font-family:inherit}
 .track{position:absolute;left:0;right:0;top:10px;height:2px;background:#16263b}
 .fill{position:absolute;top:10px;height:2px;background:var(--accent)}
 
+#santaSug{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+#santaSug button{all:unset;cursor:pointer;display:block;padding:7px 9px;border:1px solid #7a2230;border-radius:4px;background:rgba(200,16,46,.14);color:#ffe3e6;font-size:12px;line-height:1.3}
+#santaSug button:hover,#santaSug button:focus-visible{background:rgba(200,16,46,.32);border-color:#ff4d5e}
+#santaSug button b{color:#fff;font-weight:600;display:block}
+#santaSug button span{color:#ffb3bb;font-size:11px}
 #search{width:100%;background:var(--panel2);border:1px solid var(--edge);color:var(--fg);padding:8px 10px;border-radius:4px;font-size:12px;outline:none}
 #search:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,181,71,.15)}
 #search::placeholder{color:var(--faint)}
@@ -243,7 +248,7 @@ button,input{font-family:inherit}
     </div>
     <div id="scroll">
       <div class="sec open"><h2 data-sec><span class="car">&#9654;</span><span class="lab">Search</span></h2>
-        <div class="body"><input id="search" placeholder="Satellite, NORAD ID, station, operator&hellip;" autocomplete="off"></div></div>
+        <div class="body"><input id="search" placeholder="Satellite, NORAD ID, station, operator, Santa&hellip;" autocomplete="off"><div id="santaSug" hidden></div></div></div>
 
       <div class="sec open"><h2 data-sec><span class="car">&#9654;</span><span class="lab">Constellation</span><span class="badge" id="bCon"></span><button class="mini" id="conAll">all / none</button></h2>
         <div class="body"><div id="conBox"></div></div></div>
@@ -491,7 +496,7 @@ const YR=dual('ya','yb','yfill',YMIN,YMAX,1,(lo,hi)=>{S.y0=lo;S.y1=hi},v=>v,'y0'
 const AL=dual('aa','ab','afill',ALOG0,ALOG1,0.01,(lo,hi)=>{S.a0=lo;S.a1=hi},kmFmt,'a0','a1');
 document.getElementById('yrAll').onclick=e=>{e.stopPropagation();YR.reset();tlPaint(YMAX)};
 document.getElementById('altAll').onclick=e=>{e.stopPropagation();AL.reset()};
-document.getElementById('search').addEventListener('input',e=>{S.q=e.target.value.toLowerCase().trim();apply()});
+document.getElementById('search').addEventListener('input',e=>{S.q=e.target.value.toLowerCase().trim();apply();santaSuggest()});
 
 const satHay=SA.name.map((n,i)=>(n+' '+SA.id[i]+' '+SA.intl[i]+' '+C[SA.c[i]].name+' '+C[SA.c[i]].op+' '+SA.own[i]).toLowerCase());
 const gsHay=GS.name.map((n,i)=>(n+' '+GS.net[i]+' '+GS.op[i]+' '+GS.cc[i]+' '+KIN[GS.k[i]]+' '+GS.fcc[i]+' '+GS.cs[i]+' '+GS.sta[i].join(' ')).toLowerCase());
@@ -1226,6 +1231,20 @@ function santaToggle(){if(!SANTA.ready)return;SANTA.on=!SANTA.on;sBtn.classList.
   else{sSprite.visible=sTrail.visible=sBeams.visible=false;satPts.material.uniforms.fade.value=1;if(SANTA.card){santaCardOff();insp.hidden=true}snowStop();SANTA.embXY=null}
   santaChipPaint();drawEmb()}
 sBtn.onclick=santaToggle;
+/* search: Santa words, and the towns on his route */
+const sSug=document.getElementById('santaSug'),sSearch=document.getElementById('search');
+const SANTA_WORDS=['santa','santa claus','claus','sleigh','reindeer','christmas','xmas','north pole','saint nick','st nick','father christmas','kris kringle','papa noel','pere noel','père noël','father frost'];
+function santaSuggest(){const q=S.q||'';sSug.innerHTML='';
+  if(q.length<3||!SANTA.ready||sBtn.hidden){sSug.hidden=true;return}
+  const items=[];
+  if(SANTA_WORDS.some(w=>w.startsWith(q)||q.startsWith(w)))items.push(['Santa Claus & team','Open the Santa tracker']);
+  const A=santaAnchor(simT),St=SANTA.R.stops;
+  for(let k=1;k<St.length-1&&items.length<4;k++){const n=St[k].n.toLowerCase();
+    if(n.startsWith(q)||(q.length>=4&&n.includes(q)))items.push(["Santa's stop: "+St[k].n+', '+St[k].co,'Arrives '+youT(A+St[k].t)+' your time · open the tracker'])}
+  sSug.hidden=!items.length;
+  for(const [t,sub] of items){const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+esc(t)+'</b><span>'+esc(sub)+'</span>';
+    b.onclick=()=>{sSearch.value='';S.q='';apply();sSug.hidden=true;sSearch.blur();document.getElementById('panel').classList.remove('show');if(SANTA.on)santaOpen(true);else santaToggle()};sSug.appendChild(b)}}
+sSearch.addEventListener('keydown',e=>{if(e.key==='Enter'&&!sSug.hidden){const b=sSug.querySelector('button');if(b){e.preventDefault();b.click()}}});
 sChip.onclick=()=>santaOpen(true);
 const snowBtn=document.getElementById('snowBtn'),optSnow=document.getElementById('optSnow');
 function setSnow(v){SANTA.snow=v;optSnow.checked=v;snowBtn.classList.toggle('on',v);snowBtn.setAttribute('aria-pressed',v);if(SANTA.on&&v)snowStart();else snowStop()}
