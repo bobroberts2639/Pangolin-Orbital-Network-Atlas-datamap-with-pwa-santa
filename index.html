@@ -1255,7 +1255,7 @@ function xmasDay(){if(xForce===24||xForce===25)return xForce;const d=new Date();
 let xClosed=false;try{xClosed=sessionStorage.getItem('xmasClosed')===String(xmasDay())}catch(_){}
 function xmasPaint(){const day=xmasDay();if(!day||xClosed||!SANTA.ready){xB.hidden=true;return}
   const S2=SANTA.R.stops,nowS=Date.now()/1000,s=santaAt(xForce?santaAnchor(nowS)+(day===24?S2[0].t-7200:S2[S2.length-1].t+3600):nowS);
-  xH.textContent=day===24?'Merry Christmas Eve!':'Merry Christmas!';
+  xH.textContent='Merry Christmas!';
   xS.textContent=s.ph===0?'Santa takes off from the North Pole at '+youT(s.A+S2[0].t)+' your time. The reindeer are ready.':
     s.ph===4?'Santa is home safe after '+(S2.length-2)+' stops and '+Math.round(SANTA.CUM[S2.length-1]).toLocaleString()+' km. Happy holidays from the Orbital Network Atlas.':
     'Santa is on his way'+(s.k>0?': last seen over '+S2[s.k].n+', '+S2[s.k].co:'')+'.';
