@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#03060c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap">
 <style>
 :root{
   color-scheme:dark;
@@ -145,6 +145,22 @@ button,input{font-family:inherit}
 .santaBtn.on{border-color:#ff4d5e;color:#fff;background:rgba(200,16,46,.35)}
 .santaBtn.live:not(.on){animation:santaPulse 1.6s ease-in-out infinite}
 @keyframes santaPulse{50%{box-shadow:0 0 0 3px rgba(255,77,94,.35),0 0 18px rgba(255,77,94,.55)}}
+#xmas{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 28px);box-sizing:border-box;
+  padding:10px 14px 10px 22px;border-radius:12px;border:1px solid #d9a63a;color:#fff4e6;
+  background:linear-gradient(135deg,#8e0c22 0%,#c8102e 45%,#8e0c22 100%);box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 0 3px rgba(242,193,78,.18),inset 0 1px 0 rgba(255,255,255,.18);animation:xmasIn .7s cubic-bezier(.2,.9,.3,1.2)}
+#xmas[hidden]{display:none}
+#xmas .h{font:700 30px/1 'Mountains of Christmas',Georgia,serif;letter-spacing:.5px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 14px rgba(255,214,120,.45)}
+#xmas .s{font:500 12px/1.35 var(--f-body);color:#ffe0c2;margin-top:4px;max-width:360px}
+#xmas .go{all:unset;cursor:pointer;white-space:nowrap;font:600 11px/1 var(--f-hud);letter-spacing:1.2px;text-transform:uppercase;padding:9px 12px;border-radius:16px;background:#f2c14e;color:#5a0715}
+#xmas .go:hover,#xmas .go:focus-visible{background:#ffd877}
+#xmas .x{all:unset;cursor:pointer;font-size:18px;line-height:1;color:#ffd0d5;padding:2px 4px}
+#xmas .tw{position:absolute;color:#ffe08a;font-size:13px;animation:xmasTw 2.2s ease-in-out infinite;pointer-events:none}
+#xmas .tw.l{left:7px;top:6px}#xmas .tw.r{right:-5px;bottom:-7px;animation-delay:1.1s;font-size:16px}
+@keyframes xmasIn{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes xmasTw{50%{opacity:.25;transform:scale(.7) rotate(20deg)}}
+@media (max-width:560px){#xmas{gap:8px;padding:9px 10px 9px 18px}#xmas .h{font-size:24px}#xmas .s{font-size:11px}#xmas .go{padding:8px 9px}
+  #xmas.mini{padding:6px 8px 6px 16px}#xmas.mini .h{font-size:20px;white-space:nowrap}#xmas.mini .s,#xmas.mini .go{display:none}}
+@media (prefers-reduced-motion:reduce){#xmas,#xmas .tw{animation:none}}
 #santaChip{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:8;background:rgba(40,6,12,.88);border:1px solid #7a2230;color:#ffe3e6;border-radius:16px;padding:7px 14px;font:500 11.5px/1.2 var(--f-body);cursor:pointer;white-space:nowrap;max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px)}
 #santaChip b{color:#fff;font-weight:600}
 #insp.santa{border-color:#7a2230;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,77,94,.15)}
@@ -331,6 +347,7 @@ button,input{font-family:inherit}
     <div id="zoomCtl" role="group" aria-label="Zoom"><button class="btn" id="zIn" aria-label="Zoom in">+</button><button class="btn" id="zOut" aria-label="Zoom out">−</button></div>
     <div id="insp" hidden></div>
     <button id="santaChip" hidden></button>
+    <div id="xmas" hidden role="status"><span class="tw l" aria-hidden="true">✦</span><div class="tx"><div class="h" id="xmasH"></div><div class="s" id="xmasS"></div></div><button class="go" id="xmasGo" type="button">Track Santa</button><button class="x" id="xmasX" type="button" aria-label="Close">×</button><span class="tw r" aria-hidden="true">✦</span></div>
     <div id="tl">
       <button id="play" title="Play build-out (space)" aria-label="Play build-out">&#9654;</button>
       <div id="tlyr">-</div>
@@ -1091,7 +1108,7 @@ fetch('data/santa.json').then(r=>r.ok?r.json():null).then(R=>{if(!R)return;SANTA
   for(const s of S){const la=s.la*D2R,lo=s.lo*D2R;SANTA.V.push([Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo)])}
   let cum=0;for(let k=0;k<S.length;k++){SANTA.CUM.push(cum);if(k<S.length-1){const a=SANTA.V[k],b=SANTA.V[k+1];
     const L=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])))*6371;SANTA.LEG.push(L);cum+=L}}
-  SANTA.ready=true;santaChipPaint();
+  SANTA.ready=true;santaChipPaint();xmasPaint();
   const nowS=Date.now()/1000,stR=nowS-santaAnchor(nowS),liveNow=stR>S[0].t-1800&&stR<S[S.length-1].t;
   let seen=false;try{seen=sessionStorage.getItem('santaAuto')==='1';sessionStorage.setItem('santaAuto','1')}catch(_){}
   if(forceSanta||(liveNow&&!seen&&!sBtn.hidden))setTimeout(()=>{if(!SANTA.on)santaToggle()},forceSanta?400:1200)}).catch(()=>{});
@@ -1200,7 +1217,7 @@ function santaOpen(follow){if(!SANTA.ready)return;if(!SANTA.on){santaToggle();re
     '<div class="acts"><a href="#" id="sFollow"></a><a href="#" id="sPreview">Preview flight</a><a id="sWiki" target="_blank" rel="noopener">Wikipedia ↗</a><a href="https://www.noradsanta.org/" target="_blank" rel="noopener">Official NORAD tracker ↗</a></div>'+
     '<div class="hint santaProps">Hats off to the originals: NORAD Tracks Santa, keeping watch since 1955, and Google Santa Tracker. This one is just for fun.</div>';
   insp.hidden=false;insp.classList.add('santa');
-  insp.querySelector('.x').onclick=()=>{santaCardOff(true);insp.hidden=true;santaChipPaint()};
+  insp.querySelector('.x').onclick=()=>{santaCardOff(true);insp.hidden=true;santaChipPaint();xmasPaint()};
   document.getElementById('sFollow').onclick=e=>{e.preventDefault();SANTA.follow=!SANTA.follow;SANTA.lastTh=null;if(SANTA.follow&&viewMode==='emb')setView('both');santaCardPaint()};
   document.getElementById('sPreview').onclick=e=>{e.preventDefault();santaPreview()};
   santaCardPaint()}
@@ -1229,8 +1246,25 @@ function santaPreview(){const S=SANTA.R.stops,A=santaAnchor(simT);simT=A+S[0].t-
 function santaToggle(){if(!SANTA.ready)return;SANTA.on=!SANTA.on;sBtn.classList.toggle('on',SANTA.on);sBtn.setAttribute('aria-pressed',SANTA.on);snowBtn.hidden=!SANTA.on;
   if(SANTA.on){SANTA.st=santaAt(simT);santaBeamPick(SANTA.st);santaOpen(true);snowStart()}
   else{sSprite.visible=sTrail.visible=sBeams.visible=false;satPts.material.uniforms.fade.value=1;if(SANTA.card){santaCardOff();insp.hidden=true}snowStop();SANTA.embXY=null}
-  santaChipPaint();drawEmb()}
+  santaChipPaint();if(typeof xmasPaint==='function')xmasPaint();drawEmb()}
 sBtn.onclick=santaToggle;
+/* Christmas Eve / Day banner (visitor's own calendar; ?xmas=24 or ?xmas=25 to preview) */
+const xB=document.getElementById('xmas'),xH=document.getElementById('xmasH'),xS=document.getElementById('xmasS'),xGo=document.getElementById('xmasGo');
+const xForce=+(qs.get('xmas')||0);
+function xmasDay(){if(xForce===24||xForce===25)return xForce;const d=new Date();return d.getMonth()===11&&(d.getDate()===24||d.getDate()===25)?d.getDate():0}
+let xClosed=false;try{xClosed=sessionStorage.getItem('xmasClosed')===String(xmasDay())}catch(_){}
+function xmasPaint(){const day=xmasDay();if(!day||xClosed||!SANTA.ready){xB.hidden=true;return}
+  const S2=SANTA.R.stops,nowS=Date.now()/1000,s=santaAt(xForce?santaAnchor(nowS)+(day===24?S2[0].t-7200:S2[S2.length-1].t+3600):nowS);
+  xH.textContent=day===24?'Merry Christmas Eve!':'Merry Christmas!';
+  xS.textContent=s.ph===0?'Santa takes off from the North Pole at '+youT(s.A+S2[0].t)+' your time. The reindeer are ready.':
+    s.ph===4?'Santa is home safe after '+(S2.length-2)+' stops and '+Math.round(SANTA.CUM[S2.length-1]).toLocaleString()+' km. Happy holidays from the Orbital Network Atlas.':
+    'Santa is on his way'+(s.k>0?': last seen over '+S2[s.k].n+', '+S2[s.k].co:'')+'.';
+  xGo.textContent=SANTA.on?'Follow the sleigh':'Track Santa';xB.classList.toggle('mini',SANTA.card&&innerWidth<=560);
+  const h=document.getElementById('hud');xB.style.top=(h.offsetTop+h.offsetHeight+10)+'px';xB.hidden=false}
+xGo.onclick=()=>{if(SANTA.on)santaOpen(true);else santaToggle();xmasPaint()};
+document.getElementById('xmasX').onclick=()=>{xClosed=true;try{sessionStorage.setItem('xmasClosed',String(xmasDay()))}catch(_){}xB.hidden=true};
+addEventListener('resize',()=>{if(!xB.hidden)xmasPaint()});
+setInterval(xmasPaint,15000);
 /* search: Santa words, and the towns on his route */
 const sSug=document.getElementById('santaSug'),sSearch=document.getElementById('search');
 const SANTA_WORDS=['santa','santa claus','claus','sleigh','reindeer','christmas','xmas','north pole','saint nick','st nick','father christmas','kris kringle','papa noel','pere noel','père noël','father frost'];

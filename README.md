@@ -36,6 +36,10 @@ the first visit of a browser session; add `?santa` to the address to open it any
 - **Before the 24th:** the sleigh waits at the North Pole with a countdown. *Preview flight*
   runs the whole night on the sim clock at 600× (under 3 minutes); press **NOW** to come back.
 - **Similarity map:** the sleigh rides beside whichever ground network is nearest to him.
+- **Christmas banner:** on 24 and 25 December (in each visitor's own calendar) a *Merry Christmas
+  Eve!* / *Merry Christmas!* banner says where Santa is, with a button to follow him. It shrinks to one
+  line on phones while the tracker card is open, and stays closed once dismissed. Preview it with
+  `?xmas=24` or `?xmas=25`.
 - **Search:** typing *Santa* (or sleigh, reindeer, Christmas…) offers the tracker, and typing a
   town on his route shows when he arrives there in your time. Enter or a tap opens the tracker.
 
